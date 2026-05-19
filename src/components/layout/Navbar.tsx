@@ -107,11 +107,45 @@ export function Navbar() {
           <Link
             href="/"
             aria-label={`${settings.companyName} — Return to homepage`}
-            className="flex shrink-0 items-center gap-2"
+            className="flex shrink-0 items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-offset-2"
           >
+            {/* Custom SVG Industrial Drill Bit Logo */}
+            <svg
+              className="h-7 w-7 transition-transform duration-300 group-hover:scale-105 lg:h-8 lg:w-8"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              {/* Outer Hexagon / Drill Housing */}
+              <path
+                d="M16 2L2 9.5V22.5L16 30L30 22.5V9.5L16 2Z"
+                stroke="var(--color-brand-500)"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              {/* Inner Core / Drill Tip base */}
+              <path
+                d="M16 6L9 10V20L16 24L23 20V10L16 6Z"
+                fill="var(--color-brand-500)"
+                fillOpacity="0.15"
+              />
+              {/* Central Geometric Bit Pattern */}
+              <path
+                d="M16 8L12 11.5V18.5L16 22L20 18.5V11.5L16 8Z"
+                stroke="var(--color-brand-500)"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              {/* Sharp Center Tip */}
+              <path
+                d="M16 11L14 14V17L16 19L18 17V14L16 11Z"
+                fill="var(--color-brand-500)"
+              />
+            </svg>
             <span
               className="font-heading text-xl font-black tracking-tight lg:text-2xl"
-              style={{ color: "var(--color-brand-500)" }}
+              style={{ color: "var(--text-primary)" }}
             >
               {settings.companyName}
             </span>

@@ -206,4 +206,15 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  .bg-industrial-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(42, 130, 190, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(42, 130, 190, 0.04) 1px, transparent 1px);
+  }
+
+  .radial-shimmer {
+    background: radial-gradient(circle 600px at 50% 200px, rgba(42, 130, 190, 0.07), transparent 80%);
+  }
 }
