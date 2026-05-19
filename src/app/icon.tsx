@@ -23,7 +23,6 @@ export default function Icon() {
         }}
       >
         T
-        
       </div>
     ),
     size
