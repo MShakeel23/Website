@@ -22,6 +22,7 @@ const CATEGORIES = [
   {
     id: "top-hammer",
     name: "Top Hammer Drilling Tools",
+    href: "/products/top-hammer",
     description:
       "High-performance components designed to transmit impact energy from a hydraulic drifter to the rock. Ideal for high speed and efficiency in shallow to medium-depth holes. Includes Shank Adapters, Drill Rods (MF & Standard), Couplings, and Drill Bits.",
     modules: [
@@ -33,6 +34,7 @@ const CATEGORIES = [
   {
     id: "dth",
     name: "Down The Hole (DTH) Drilling Tools",
+    href: "/products/dth-systems",
     description:
       "Comprehensive ranges covering drilling sizes from 89 mm to 1600 mm. Direct-impact energy produces rapid drilling and lower operating costs. Bottom-of-hole hammering keeps holes exceptionally straight.",
     modules: [
@@ -44,6 +46,7 @@ const CATEGORIES = [
   {
     id: "cluster",
     name: "Cluster Drill Tools (TCD Series)",
+    href: "/products/cluster-drills",
     description:
       "Combines multiple sub-hammers within a single body canister to drill large diameter pile foundations efficiently in hard rock formations. Available in forward and reverse circulation configurations.",
     modules: [
@@ -109,9 +112,12 @@ export default function ProductsPage() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5">
-                    <Link href="/contact#quote" className="btn-primary text-xs px-4 py-2">
-                      Enquire About This Category
+                  <div className="mt-5 flex flex-col gap-3">
+                    <Link href={cat.href} className="btn-primary text-xs px-4 py-2 text-center w-full">
+                      View Technical Specifications
+                    </Link>
+                    <Link href="/contact#quote" className="btn-secondary text-xs px-4 py-2 text-center w-full">
+                      Enquire Now
                     </Link>
                   </div>
                 </article>
