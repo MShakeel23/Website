@@ -4,6 +4,8 @@ export interface OfficeLocation {
   address: string;
   email: string;
   phoneWhatsapp: string;
+  /** WhatsApp-enabled number (international format, no spaces). Only set if WhatsApp is available. */
+  whatsappNumber?: string;
 }
 
 export interface CompanySettings {

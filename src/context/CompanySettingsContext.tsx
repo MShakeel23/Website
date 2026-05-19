@@ -17,7 +17,8 @@ const DEFAULT_SETTINGS: CompanySettings = {
       name: "Tamdrill L.L.C.",
       address: "F-Z Meydan Grandstand, 6th floor, Meydan Road, Dubai, U.A.E.",
       email: "sales@tamdrill.com",
-      phoneWhatsapp: "+971524983467"
+      phoneWhatsapp: "+971524983467",
+      whatsappNumber: "+971524983467"
     },
     {
       country: "Saudi Arabia (KSA)",
@@ -31,7 +32,8 @@ const DEFAULT_SETTINGS: CompanySettings = {
       name: "TAMDRILL Hong Kong",
       address: "RM 2302, 23/F, Lee Garden Two, 28 Yun Ping Road, Causeway Bay, Hong Kong, 99907",
       email: "sales@tamdrill.com",
-      phoneWhatsapp: "+971524983467"
+      phoneWhatsapp: "+971524983467",
+      whatsappNumber: "+971524983467"
     },
     {
       country: "Turkiye",
