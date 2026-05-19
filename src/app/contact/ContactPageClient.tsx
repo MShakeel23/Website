@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useCompanySettings } from "@/context/CompanySettingsContext";
+import { QuoteForm } from "@/components/ui/QuoteForm";
 
 export function ContactPageClient() {
   const { settings } = useCompanySettings();
@@ -146,28 +147,8 @@ export function ContactPageClient() {
               <p className="mt-2 text-sm" style={{ color: "var(--text-muted)" }}>
                 Our global team will respond within 1 business day.
               </p>
-              <div
-                className="mt-6 rounded-xl border border-dashed p-8 text-center"
-                style={{ borderColor: "var(--border-default)", backgroundColor: "var(--bg-elevated)" }}
-              >
-                <p className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>Inquiry Form</p>
-                <p className="mt-2 text-xs" style={{ color: "var(--text-muted)" }}>
-                  Backend form integration to be attached by Lead Engineer.
-                </p>
-              </div>
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="mailto:sales@tamdrill.com"
-                  className="btn-primary flex-1 justify-center"
-                >
-                  Email Us Directly
-                </a>
-                <a
-                  href="tel:+971524983467"
-                  className="btn-secondary flex-1 justify-center"
-                >
-                  Call UAE Office
-                </a>
+              <div className="mt-6">
+                <QuoteForm />
               </div>
             </div>
           </div>
