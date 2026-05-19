@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { buildMetadata } from "@/utils/seo";
+
 
 export const metadata: Metadata = buildMetadata({
   title: "TAMDRILL | Advanced Drilling Tool Solutions",

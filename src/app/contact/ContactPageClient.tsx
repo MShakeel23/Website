@@ -1,12 +1,11 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { useCompanySettings } from "@/context/CompanySettingsContext";
-import { formatPhoneForTel } from "@/utils/format";
 
 export function ContactPageClient() {
   const { settings } = useCompanySettings();
+  const primaryEmail = "sales@tamdrill.com";
 
   return (
     <>
@@ -17,66 +16,52 @@ export function ContactPageClient() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(220,38,38,0.08),transparent_50%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(42,130,190,0.08),transparent_50%)]"
         />
         <div className="container-site relative">
           <div className="max-w-3xl">
             <span className="section-label">Contact Us</span>
             <h1 id="contact-heading" className="section-heading">
-              Speak to Our Technical Sales Team
+              Speak to Our Global Sales Network
             </h1>
             <p className="section-subheading">
-              Reach out to any of our three offices for product inquiries,
+              Reach out to any of our four international offices for product inquiries,
               technical specifications, pricing, and order lead times.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Office Cards + Inquiry Form */}
-      <section aria-label="Office contact details and inquiry form" className="py-12 lg:py-16">
+      {/* Office Cards + Inquiry CTA */}
+      <section aria-label="Office contact details and inquiry" className="py-12 lg:py-16">
         <div className="container-site">
           <div className="grid gap-10 lg:grid-cols-2">
             {/* Left: Office List */}
             <div>
               <h2 className="font-heading text-xl font-bold text-white">
-                Our Offices
+                Our Global Offices
               </h2>
               <div className="mt-6 space-y-6">
                 {settings.offices.map((office) => (
                   <div
-                    key={`${office.city}-${office.country}`}
-                    className={`rounded-xl border p-6 ${
-                      office.isPrimary
-                        ? "border-brand-700 bg-brand-950/30"
-                        : "border-steel-700 bg-steel-900/50"
-                    }`}
+                    key={office.country}
+                    className="rounded-xl border border-steel-700 bg-steel-900/50 p-6"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span
-                            className={`inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
-                              office.isPrimary
-                                ? "bg-brand-600 text-white"
-                                : "bg-steel-700 text-steel-300"
-                            }`}
-                          >
-                            {office.region}
+                          <span className="inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide bg-brand-600 text-white">
+                            {office.country}
                           </span>
-                          {office.isPrimary && (
-                            <span className="text-xs text-brand-400 font-medium">
-                              Headquarters
-                            </span>
-                          )}
                         </div>
                         <h3 className="mt-2 font-heading text-lg font-bold text-white">
-                          {office.city}, {office.country}
+                          {office.name}
                         </h3>
                       </div>
                     </div>
 
                     <address className="mt-4 space-y-3 not-italic">
+                      {/* Address */}
                       <div className="flex items-start gap-3">
                         <svg
                           className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
@@ -102,6 +87,7 @@ export function ContactPageClient() {
                         </p>
                       </div>
 
+                      {/* Phone / WhatsApp */}
                       <div className="flex items-center gap-3">
                         <svg
                           className="h-4 w-4 shrink-0 text-brand-400"
@@ -118,14 +104,15 @@ export function ContactPageClient() {
                           />
                         </svg>
                         <a
-                          href={`tel:${formatPhoneForTel(office.phone)}`}
+                          href={`tel:${office.phoneWhatsapp.replace(/\s+/g, "")}`}
                           className="text-sm text-steel-300 transition-colors hover:text-brand-400"
-                          aria-label={`Call ${office.city} office`}
+                          aria-label={`Call ${office.country} office at ${office.phoneWhatsapp}`}
                         >
-                          {office.phone}
+                          {office.phoneWhatsapp}
                         </a>
                       </div>
 
+                      {/* Email */}
                       <div className="flex items-center gap-3">
                         <svg
                           className="h-4 w-4 shrink-0 text-brand-400"
@@ -148,90 +135,41 @@ export function ContactPageClient() {
                           {office.email}
                         </a>
                       </div>
-
-                      <div className="flex items-center gap-3">
-                        <svg
-                          className="h-4 w-4 shrink-0 text-brand-400"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-                          />
-                        </svg>
-                        <p className="text-sm text-steel-400">
-                          {office.workingHours}
-                        </p>
-                      </div>
                     </address>
-
-                    {office.mapUrl && (
-                      <a
-                        href={office.mapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-brand-400 hover:underline"
-                        aria-label={`View ${office.city} office on Google Maps`}
-                      >
-                        View on Google Maps
-                        <svg
-                          className="h-3 w-3"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                          />
-                        </svg>
-                      </a>
-                    )}
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: Inquiry Form Placeholder */}
+            {/* Right: Inquiry */}
             <div id="quote">
               <h2 className="font-heading text-xl font-bold text-white">
                 Send an Inquiry
               </h2>
               <p className="mt-2 text-sm text-steel-400">
-                Fill in the form below and our team will respond within 1
-                business day.
+                Fill in the form below and our team will respond within 1 business day.
               </p>
               <div className="mt-6 rounded-xl border border-dashed border-steel-700 bg-steel-900/30 p-8 text-center">
-                <p className="text-steel-500 text-sm font-medium">
-                  Inquiry Form
-                </p>
+                <p className="text-steel-500 text-sm font-medium">Inquiry Form</p>
                 <p className="mt-2 text-xs text-steel-600">
-                  Backend form integration (Supabase) to be attached by Lead Engineer.
+                  Backend form integration to be attached by Lead Engineer.
                 </p>
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href={`mailto:${settings.primaryEmail}`}
+                  href={`mailto:${primaryEmail}`}
                   className="btn-primary flex-1 justify-center"
-                  aria-label={`Send email to ${settings.primaryEmail}`}
+                  aria-label={`Send email to ${primaryEmail}`}
                 >
                   Email Us Directly
                 </a>
                 <a
-                  href={`tel:${formatPhoneForTel(settings.primaryPhone)}`}
+                  href="tel:+971524983467"
                   className="btn-secondary flex-1 justify-center"
-                  aria-label={`Call Tamdrill at ${settings.primaryPhone}`}
+                  aria-label="Call Tamdrill UAE office"
                 >
-                  Call Us
+                  Call UAE Office
                 </a>
               </div>
             </div>

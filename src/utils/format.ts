@@ -6,7 +6,8 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export function formatPhoneForTel(phone: string): string {
+export function formatPhoneForTel(phone: string | undefined | null): string {
+  if (!phone) return "";
   return phone.replace(/\s+/g, "");
 }
 

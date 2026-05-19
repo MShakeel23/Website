@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Barlow } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { CompanySettingsProvider } from "@/context/CompanySettingsContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { buildOrganizationJsonLd } from "@/utils/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -122,8 +120,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${barlow.variable}`}>
-      <head>
-      </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <CompanySettingsProvider>
           <Navbar />
