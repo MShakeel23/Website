@@ -10,13 +10,15 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: true,
 });
 
 const barlow = Barlow({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["600", "700", "800", "900"],
   variable: "--font-barlow",
   display: "swap",
+  preload: true,
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tamdrill.com";
@@ -50,14 +52,6 @@ export const metadata: Metadata = {
     title: "TAMDRILL | Advanced Drilling Tool Solutions",
     description:
       "Global provider of advanced drilling tool solutions for mining, tunneling, quarrying, and foundation drilling.",
-    images: [
-      {
-        url: "/images/og-default.jpg",
-        width: 1200,
-        height: 630,
-        alt: "TAMDRILL — Advanced Drilling Tool Solutions",
-      },
-    ],
   },
   robots: {
     index: true,
@@ -70,6 +64,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  /* Only reference icons that actually exist in /public */
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }],
   },
@@ -83,8 +78,13 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-/* Inline script injected before paint to read localStorage and set
-   [data-theme] on <html>, preventing flash-of-wrong-theme (FOWT). */
+/**
+ * FOWT (Flash-of-Wrong-Theme) prevention script.
+ * Runs synchronously before first paint via a blocking inline <script>.
+ * The server always renders data-theme="dark"; this script corrects it
+ * client-side before React hydrates. <html suppressHydrationWarning> tells
+ * React to ignore the resulting data-theme mismatch — the canonical fix.
+ */
 const FOWT_SCRIPT = `(function(){try{var t=localStorage.getItem('tamdrill-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia('(prefers-color-scheme:light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`;
 
 export default function RootLayout({
@@ -93,9 +93,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" className={`${inter.variable} ${barlow.variable}`}>
-      {/* FOWT prevention — must run synchronously before first paint */}
+    /**
+     * suppressHydrationWarning is intentional here:
+     * the FOWT script above may change data-theme before React hydrates,
+     * causing a controlled attribute mismatch. This is safe to suppress.
+     */
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${barlow.variable}`}
+    >
       <head>
+        {/* Preconnect to Google Fonts for faster font loading */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* FOWT prevention — blocking inline script, must be first in <head> */}
         <script dangerouslySetInnerHTML={{ __html: FOWT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col antialiased">

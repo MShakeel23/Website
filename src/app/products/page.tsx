@@ -5,74 +5,50 @@ import { buildMetadata } from "@/utils/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Drilling Tools Product Catalog",
   description:
-    "Browse Tamdrill's complete B2B catalog of industrial drilling tools — drill bits, drill pipes, stabilizers, reamers, downhole tools, fishing tools, and surface equipment. API-certified. Global supply.",
+    "Browse TAMDRILL's complete catalog of advanced drilling tools — Top Hammer tools, DTH hammers & bits, Cluster Drill systems, and DTH Drill Pipes. Engineered for demanding ground conditions worldwide.",
   keywords: [
-    "drilling tools catalog",
-    "industrial drilling equipment B2B",
-    "drill bits supplier UAE",
-    "downhole tools catalog",
-    "API drilling tools supplier",
-    "drilling equipment GCC",
+    "top hammer drilling tools",
+    "DTH hammer bits",
+    "cluster drill tools",
+    "drilling tools catalog UAE",
+    "advanced drilling equipment",
   ],
   canonicalPath: "/products",
 });
 
 const CATEGORIES = [
   {
-    slug: "drill-bits",
-    name: "Drill Bits",
+    id: "top-hammer",
+    name: "Top Hammer Drilling Tools",
     description:
-      "PDC, roller cone, and diamond drill bits engineered for precision penetration across all formation types.",
-    count: null,
+      "High-performance components designed to transmit impact energy from a hydraulic drifter to the rock. Ideal for high speed and efficiency in shallow to medium-depth holes. Includes Shank Adapters, Drill Rods (MF & Standard), Couplings, and Drill Bits.",
+    modules: [
+      "Module A.1 — Light-Duty Rock Drilling Tools (28–42 mm, < 7 m depth)",
+      "Module A.2 — Drifting and Tunneling Tools",
+      "Module A.3 — Bench Drilling Tools",
+    ],
   },
   {
-    slug: "drill-pipes",
-    name: "Drill Pipes",
+    id: "dth",
+    name: "Down The Hole (DTH) Drilling Tools",
     description:
-      "API-certified drill pipes available in a full range of grades, OD sizes, weights, and connection types.",
-    count: null,
+      "Comprehensive ranges covering drilling sizes from 89 mm to 1600 mm. Direct-impact energy produces rapid drilling and lower operating costs. Bottom-of-hole hammering keeps holes exceptionally straight.",
+    modules: [
+      "Module B.1 — DTH Hammer",
+      "Module B.2 — DTH Bits (high-quality alloy steel, heat-treated)",
+      "Module B.4 — DTH Drill Pipes",
+    ],
   },
   {
-    slug: "stabilizers",
-    name: "Stabilizers",
+    id: "cluster",
+    name: "Cluster Drill Tools (TCD Series)",
     description:
-      "Integral blade, welded blade, and sleeve-type stabilizers for BHA stability and directional control.",
-    count: null,
-  },
-  {
-    slug: "reamers",
-    name: "Reamers",
-    description:
-      "Hole openers, bi-center bits, and underreamers for efficient wellbore enlargement and casing runs.",
-    count: null,
-  },
-  {
-    slug: "downhole-tools",
-    name: "Downhole Tools",
-    description:
-      "Drilling jars, shock subs, float equipment, centralizers, and specialty downhole assemblies.",
-    count: null,
-  },
-  {
-    slug: "fishing-tools",
-    name: "Fishing Tools",
-    description:
-      "Overshots, spears, impression blocks, mills, and retrieving magnets for wellbore recovery.",
-    count: null,
-  },
-  {
-    slug: "surface-equipment",
-    name: "Surface Equipment",
-    description:
-      "Swivels, kelly drives, rotary tables, and surface BOP accessories for rig operations.",
-    count: null,
-  },
-  {
-    slug: "accessories",
-    name: "Accessories",
-    description:
-      "Thread protectors, crossover subs, lifts, and handling equipment for complete rig inventory.",
-    count: null,
+      "Combines multiple sub-hammers within a single body canister to drill large diameter pile foundations efficiently in hard rock formations. Available in forward and reverse circulation configurations.",
+    modules: [
+      "Simultaneous sub-hammer operation",
+      "Modular design for component replacement",
+      "Eco-friendly reverse circulation option",
+    ],
   },
 ];
 
@@ -82,67 +58,76 @@ export default function ProductsPage() {
       {/* Page Header */}
       <section
         aria-labelledby="products-heading"
-        className="relative bg-steel-950 py-16 lg:py-20"
+        className="relative py-16 lg:py-20"
+        style={{ backgroundColor: "var(--bg-page)" }}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(220,38,38,0.08),transparent_50%)]"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(ellipse at top, rgba(42,130,190,0.09) 0%, transparent 55%)" }}
         />
         <div className="container-site relative">
           <div className="max-w-3xl">
             <span className="section-label">Product Catalog</span>
             <h1 id="products-heading" className="section-heading">
-              Industrial Drilling Tools &amp; Equipment
+              Advanced Drilling Tool Solutions
             </h1>
             <p className="section-subheading">
-              API-certified products for every stage of your drilling program.
-              Select a category to browse specifications, dimensions, and
-              inquiry options.
+              Precision-engineered tools for every stage of your drilling program. Select a category to browse specifications and inquiry options.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Categories Grid */}
-      <section aria-labelledby="categories-heading" className="py-12 lg:py-16">
+      {/* Categories */}
+      <section
+        aria-labelledby="categories-label"
+        className="py-12 lg:py-16"
+        style={{ backgroundColor: "var(--bg-page)" }}
+      >
         <div className="container-site">
-          <h2 id="categories-heading" className="sr-only">
-            Product categories
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <h2 id="categories-label" className="sr-only">Product categories</h2>
+          <div className="grid gap-8 lg:grid-cols-3">
             {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/products/${cat.slug}`}
-                className="card-product group flex flex-col"
-                aria-label={`Browse ${cat.name}`}
+              <article
+                key={cat.id}
+                id={cat.id}
+                className="card-product flex flex-col scroll-mt-24"
               >
-                <h2 className="font-heading text-lg font-bold text-white group-hover:text-brand-400 transition-colors">
+                <h3
+                  className="font-heading text-xl font-bold"
+                  style={{ color: "var(--text-primary)" }}
+                >
                   {cat.name}
-                </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-steel-400">
+                </h3>
+                <p
+                  className="mt-3 flex-1 text-sm leading-relaxed"
+                  style={{ color: "var(--text-muted)" }}
+                >
                   {cat.description}
                 </p>
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="text-sm font-medium text-brand-400 inline-flex items-center gap-1">
-                    Browse
-                    <svg
-                      className="h-4 w-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      aria-hidden="true"
+                <ul className="mt-4 space-y-1.5">
+                  {cat.modules.map((mod) => (
+                    <li
+                      key={mod}
+                      className="flex items-start gap-2 text-xs"
+                      style={{ color: "var(--text-secondary)" }}
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: "var(--color-brand-500)" }}
+                        aria-hidden="true"
                       />
-                    </svg>
-                  </span>
+                      {mod}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5">
+                  <Link href="/contact#quote" className="btn-primary text-xs px-4 py-2">
+                    Enquire About This Category
+                  </Link>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -151,20 +136,21 @@ export default function ProductsPage() {
       {/* Inquiry CTA */}
       <section
         aria-label="Inquiry call to action"
-        className="border-t border-steel-800 bg-steel-900/30 py-14"
+        className="border-t py-14"
+        style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
       >
         <div className="container-site text-center">
-          <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-            Can&apos;t find a specific product?
+          <h2
+            className="font-heading text-2xl font-bold sm:text-3xl"
+            style={{ color: "var(--text-primary)" }}
+          >
+            Need a specific product or configuration?
           </h2>
-          <p className="mt-3 text-steel-400">
-            Contact our technical sales team with your part number, drawing, or
-            specification sheet — we source to order.
+          <p className="mt-3" style={{ color: "var(--text-muted)" }}>
+            Contact our technical sales team with your requirements — we engineer to specification.
           </p>
           <div className="mt-6">
-            <Link href="/contact" className="btn-primary">
-              Submit a Custom Inquiry
-            </Link>
+            <Link href="/contact" className="btn-primary">Submit a Custom Inquiry</Link>
           </div>
         </div>
       </section>

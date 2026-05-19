@@ -3,18 +3,24 @@ import Link from "next/link";
 import { buildMetadata } from "@/utils/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Tamdrill",
+  title: "About TAMDRILL",
   description:
-    "Learn about Tamdrill — a premium industrial heavy drilling tools supplier with offices in Dubai UAE, Jeddah Saudi Arabia, and Hong Kong. Over 15 years serving oil & gas, mining, and construction industries.",
+    "Over 20 years of combined industry expertise. TAMDRILL integrates research and development with a robust international sales network to ensure consistent quality, innovation, and customer support worldwide.",
   keywords: [
-    "about Tamdrill",
+    "about TAMDRILL",
     "drilling tools company UAE",
-    "industrial equipment supplier Dubai",
-    "API certified drilling tools company",
-    "oil gas equipment supplier Middle East",
+    "advanced drilling tool solutions",
+    "drilling equipment supplier Middle East",
   ],
   canonicalPath: "/about",
 });
+
+const OFFICES = [
+  { country: "United Arab Emirates (UAE)", name: "Tamdrill L.L.C.", address: "F-Z Meydan Grandstand, 6th floor, Meydan Road, Dubai, U.A.E." },
+  { country: "Saudi Arabia (KSA)", name: "TAMDRILL Saudi Arabia", address: "AlAndalus Crown Tower, 4th Floor, Madinah Road, Al Faisaliya, Jeddah, Saudi Arabia" },
+  { country: "Hong Kong (HK)", name: "TAMDRILL Hong Kong", address: "RM 2302, 23/F, Lee Garden Two, 28 Yun Ping Road, Causeway Bay, Hong Kong, 99907" },
+  { country: "Turkiye", name: "TAMDRILL Turkiye", address: "Doganlar Mah. 1509/1 sk. No:31 Bornova, Izmir, Turkiye" },
+];
 
 export default function AboutPage() {
   return (
@@ -22,96 +28,71 @@ export default function AboutPage() {
       {/* Page Header */}
       <section
         aria-labelledby="about-heading"
-        className="relative bg-steel-950 py-16 lg:py-24"
+        className="relative py-16 lg:py-24"
+        style={{ backgroundColor: "var(--bg-page)" }}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(220,38,38,0.08),transparent_50%)]"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(ellipse at bottom left, rgba(42,130,190,0.09) 0%, transparent 55%)" }}
         />
         <div className="container-site relative">
           <div className="max-w-3xl">
-            <span className="section-label">About Tamdrill</span>
+            <span className="section-label">About TAMDRILL</span>
             <h1 id="about-heading" className="section-heading">
-              Built for the Demands of Heavy Industry
+              Over 20 Years of Combined Industry Expertise
             </h1>
             <p className="section-subheading">
-              Tamdrill has been at the forefront of industrial drilling tool
-              supply for over 15 years, delivering API-certified products and
-              expert technical support to operations across the globe.
+              TAMDRILL integrates research and development with a robust international sales network to ensure consistent quality, innovation, and customer support worldwide.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Mission & Values */}
-      <section aria-labelledby="mission-heading" className="py-16 lg:py-20">
+      {/* Mission */}
+      <section
+        aria-labelledby="mission-heading"
+        className="border-t py-16 lg:py-20"
+        style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
+      >
         <div className="container-site">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <span className="section-label">Our Mission</span>
+              <span className="section-label">Core Mission</span>
               <h2 id="mission-heading" className="section-heading text-3xl sm:text-4xl">
-                Delivering Precision. Ensuring Uptime.
+                Optimizing Drilling Efficiency Worldwide
               </h2>
-              <p className="mt-4 text-steel-400 leading-relaxed">
-                Our mission is to provide drilling contractors, EPC companies,
-                and operators with the highest-quality drilling equipment backed
-                by transparent pricing, accurate technical specifications, and
-                reliable logistics.
+              <p className="mt-4 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                Optimizing drilling efficiency, reducing operational costs, and maximizing productivity through precision-engineered tools and continuous technological improvement.
               </p>
-              <p className="mt-4 text-steel-400 leading-relaxed">
-                With strategic offices in Dubai (UAE), Jeddah (KSA), and
-                Hong Kong, we are uniquely positioned to serve the Middle East,
-                GCC, and Asia-Pacific markets with speed and expertise.
+              <p className="mt-4 leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                With strategic offices in Dubai (UAE), Jeddah (KSA), Hong Kong, and Izmir (Türkiye), we are uniquely positioned to serve global markets with speed and expertise.
               </p>
               <div className="mt-8">
-                <Link href="/contact" className="btn-primary">
-                  Get in Touch
-                </Link>
+                <Link href="/contact" className="btn-primary">Get in Touch</Link>
               </div>
             </div>
 
-            {/* Placeholder for image/diagram */}
-            <div
-              className="aspect-video w-full rounded-2xl border border-steel-700 bg-steel-900 flex items-center justify-center"
-              aria-hidden="true"
-            >
-              <p className="text-steel-600 text-sm">
-                [Hero image — to be attached by Lead Engineer]
-              </p>
+            {/* Office Grid */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {OFFICES.map((o) => (
+                <div
+                  key={o.country}
+                  className="rounded-xl border p-4"
+                  style={{ borderColor: "var(--border-default)", backgroundColor: "var(--bg-elevated)" }}
+                >
+                  <span
+                    className="inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
+                    style={{ backgroundColor: "var(--color-brand-500)" }}
+                  >
+                    {o.country}
+                  </span>
+                  <p className="mt-2 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>{o.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{o.address}</p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section
-        aria-labelledby="certs-heading"
-        className="border-y border-steel-800 bg-steel-900/30 py-14"
-      >
-        <div className="container-site">
-          <div className="text-center">
-            <span className="section-label">Standards & Compliance</span>
-            <h2 id="certs-heading" className="section-heading text-3xl sm:text-4xl">
-              Internationally Certified
-            </h2>
-          </div>
-          <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {["ISO 9001:2015", "API Spec 7-1", "API Spec 5DP", "CE Marked"].map(
-              (cert) => (
-                <div
-                  key={cert}
-                  className="rounded-xl border border-steel-700 bg-steel-900 p-5 text-center"
-                >
-                  <dt className="font-heading text-lg font-bold text-white">
-                    {cert}
-                  </dt>
-                  <dd className="mt-1 text-xs text-steel-500">
-                    Certified Standard
-                  </dd>
-                </div>
-              )
-            )}
-          </dl>
         </div>
       </section>
     </>

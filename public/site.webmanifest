@@ -1,26 +1,16 @@
 {
-  "name": "Tamdrill — Industrial Drilling Tools",
-  "short_name": "Tamdrill",
-  "description": "Premium B2B supplier of industrial heavy drilling tools for oil & gas, mining, and construction.",
+  "name": "TAMDRILL — Advanced Drilling Tool Solutions",
+  "short_name": "TAMDRILL",
+  "description": "Global provider of advanced drilling tool solutions for mining, tunneling, quarrying, and foundation drilling.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617",
+  "background_color": "#0f172a",
+  "theme_color": "#2a82be",
   "icons": [
     {
-      "src": "/favicon-16x16.png",
-      "sizes": "16x16",
-      "type": "image/png"
-    },
-    {
-      "src": "/favicon-32x32.png",
-      "sizes": "32x32",
-      "type": "image/png"
-    },
-    {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
     }
   ]
 }
