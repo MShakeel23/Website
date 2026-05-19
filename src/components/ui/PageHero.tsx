@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Settings, Cog } from "lucide-react";
 import Link from "next/link";
 import { FadeInScroll } from "@/components/ui/FadeInScroll";
 
@@ -43,6 +43,14 @@ export function PageHero({
 
       {/* Decorative accent blob */}
       <div className="absolute -top-40 right-0 z-0 h-96 w-96 rounded-full bg-[#2A82BE] opacity-20 blur-3xl" />
+
+      {/* Heavy Engineering Floating Graphics */}
+      <div className="absolute left-10 top-10 opacity-[0.03] z-0 animate-machinery-float pointer-events-none">
+        <Settings size={150} className="animate-gear-rotate" />
+      </div>
+      <div className="absolute right-20 bottom-10 opacity-[0.03] z-0 animate-machinery-float pointer-events-none" style={{ animationDelay: "2s" }}>
+        <Cog size={200} className="animate-gear-rotate" style={{ animationDirection: "reverse", animationDuration: "60s" }} />
+      </div>
 
       <div className="container-site relative z-10 flex flex-col items-center text-center">
         {/* Breadcrumbs */}
