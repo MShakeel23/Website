@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/utils/seo";
+import { QuoteForm } from "@/components/ui/QuoteForm";
 
 export const metadata: Metadata = buildMetadata({
   title: "TAMDRILL | Advanced Drilling Tool Solutions",
@@ -282,30 +283,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Inline Quote Request Form */}
       <section
-        aria-labelledby="cta-heading"
-        className="border-y py-16"
+        id="quote"
+        aria-labelledby="quote-heading"
+        className="border-y py-16 lg:py-24"
         style={{
-          borderColor: "rgba(42,130,190,0.25)",
-          backgroundColor: "rgba(42,130,190,0.05)",
+          borderColor: "rgba(42,130,190,0.20)",
+          backgroundColor: "var(--bg-surface)",
         }}
       >
-        <div className="container-site text-center">
-          <h2 id="cta-heading" className="section-heading">
-            Ready to Optimize Your Drilling Operations?
-          </h2>
-          <p
-            className="mx-auto mt-4 max-w-xl text-lg"
-            style={{ color: "var(--text-muted)" }}
-          >
-            Reach out to our global offices in UAE, Saudi Arabia, Hong Kong, or
-            Türkiye.
-          </p>
-          <div className="mt-8">
-            <Link href="/contact" className="btn-primary px-8 py-3 text-base">
-              Contact Our Sales Network
-            </Link>
+        <div className="container-site">
+          <div className="mx-auto max-w-3xl">
+            <div className="text-center">
+              <span className="section-label">Request a Quote</span>
+              <h2 id="quote-heading" className="section-heading">
+                Get a Fast Response from Our Team
+              </h2>
+              <p className="section-subheading mx-auto">
+                Tell us what you need — our technical sales team in UAE, KSA, Hong Kong, or Türkiye will respond within 1 business day.
+              </p>
+            </div>
+
+            <QuoteForm />
           </div>
         </div>
       </section>

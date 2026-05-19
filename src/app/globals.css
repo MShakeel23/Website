@@ -78,7 +78,7 @@
 
 /* ─── Base Layer ─────────────────────────────────────────────────────────── */
 @layer base {
-  :root {
+  html[data-scroll-behavior="smooth"] {
     scroll-behavior: smooth;
   }
 

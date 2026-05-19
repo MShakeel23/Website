@@ -64,10 +64,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  /* Only reference icons that actually exist in /public */
-  icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }],
-  },
+  /* icon.tsx route handles /icon.png automatically — no manual declaration needed */
   manifest: "/site.webmanifest",
 };
 
@@ -101,6 +98,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${barlow.variable}`}
     >
