@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/utils/seo";
+import { PageHero } from "@/components/ui/PageHero";
+import { FadeInScroll } from "@/components/ui/FadeInScroll";
 
 export const metadata: Metadata = buildMetadata({
   title: "Drilling Tools Product Catalog",
@@ -54,80 +56,66 @@ const CATEGORIES = [
 
 export default function ProductsPage() {
   return (
-    <>
+    <main className="relative">
+      <div className="absolute inset-0 z-0 opacity-[0.03] bg-industrial-grid pointer-events-none" />
+      <div className="absolute inset-0 z-0 radial-shimmer pointer-events-none" />
+
       {/* Page Header */}
-      <section
-        aria-labelledby="products-heading"
-        className="relative py-16 lg:py-20"
-        style={{ backgroundColor: "var(--bg-page)" }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(ellipse at top, rgba(42,130,190,0.09) 0%, transparent 55%)" }}
-        />
-        <div className="container-site relative">
-          <div className="max-w-3xl">
-            <span className="section-label">Product Catalog</span>
-            <h1 id="products-heading" className="section-heading">
-              Advanced Drilling Tool Solutions
-            </h1>
-            <p className="section-subheading">
-              Precision-engineered tools for every stage of your drilling program. Select a category to browse specifications and inquiry options.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Advanced Drilling Tool Solutions"
+        subtitle="Precision-engineered tools for every stage of your drilling program. Select a category to browse specifications and inquiry options."
+        breadcrumbs={[{ label: "Products Catalog", href: "/products" }]}
+      />
 
       {/* Categories */}
       <section
         aria-labelledby="categories-label"
-        className="py-12 lg:py-16"
-        style={{ backgroundColor: "var(--bg-page)" }}
+        className="relative z-10 py-16 lg:py-24"
       >
         <div className="container-site">
           <h2 id="categories-label" className="sr-only">Product categories</h2>
           <div className="grid gap-8 lg:grid-cols-3">
-            {CATEGORIES.map((cat) => (
-              <article
-                key={cat.id}
-                id={cat.id}
-                className="card-product flex flex-col scroll-mt-24"
-              >
-                <h3
-                  className="font-heading text-xl font-bold"
-                  style={{ color: "var(--text-primary)" }}
+            {CATEGORIES.map((cat, idx) => (
+              <FadeInScroll key={cat.id} delay={0.1 + idx * 0.1}>
+                <article
+                  id={cat.id}
+                  className="card-product flex flex-col scroll-mt-24 h-full"
                 >
-                  {cat.name}
-                </h3>
-                <p
-                  className="mt-3 flex-1 text-sm leading-relaxed"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  {cat.description}
-                </p>
-                <ul className="mt-4 space-y-1.5">
-                  {cat.modules.map((mod) => (
-                    <li
-                      key={mod}
-                      className="flex items-start gap-2 text-xs"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: "var(--color-brand-500)" }}
-                        aria-hidden="true"
-                      />
-                      {mod}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-5">
-                  <Link href="/contact#quote" className="btn-primary text-xs px-4 py-2">
-                    Enquire About This Category
-                  </Link>
-                </div>
-              </article>
+                  <h3
+                    className="font-heading text-xl font-bold"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {cat.name}
+                  </h3>
+                  <p
+                    className="mt-3 flex-1 text-sm leading-relaxed"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {cat.description}
+                  </p>
+                  <ul className="mt-4 space-y-1.5">
+                    {cat.modules.map((mod) => (
+                      <li
+                        key={mod}
+                        className="flex items-start gap-2 text-xs"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        <span
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: "var(--color-brand-500)" }}
+                          aria-hidden="true"
+                        />
+                        {mod}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-5">
+                    <Link href="/contact#quote" className="btn-primary text-xs px-4 py-2">
+                      Enquire About This Category
+                    </Link>
+                  </div>
+                </article>
+              </FadeInScroll>
             ))}
           </div>
         </div>
@@ -136,24 +124,26 @@ export default function ProductsPage() {
       {/* Inquiry CTA */}
       <section
         aria-label="Inquiry call to action"
-        className="border-t py-14"
+        className="relative z-10 border-t py-16 lg:py-20"
         style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
       >
         <div className="container-site text-center">
-          <h2
-            className="font-heading text-2xl font-bold sm:text-3xl"
-            style={{ color: "var(--text-primary)" }}
-          >
-            Need a specific product or configuration?
-          </h2>
-          <p className="mt-3" style={{ color: "var(--text-muted)" }}>
-            Contact our technical sales team with your requirements — we engineer to specification.
-          </p>
-          <div className="mt-6">
-            <Link href="/contact" className="btn-primary">Submit a Custom Inquiry</Link>
-          </div>
+          <FadeInScroll delay={0.1}>
+            <h2
+              className="font-heading text-2xl font-bold sm:text-3xl"
+              style={{ color: "var(--text-primary)" }}
+            >
+              Need a specific product or configuration?
+            </h2>
+            <p className="mt-4 max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              Contact our technical sales team with your requirements — we engineer to specification.
+            </p>
+            <div className="mt-8">
+              <Link href="/contact" className="btn-primary">Submit a Custom Inquiry</Link>
+            </div>
+          </FadeInScroll>
         </div>
       </section>
-    </>
+    </main>
   );
 }

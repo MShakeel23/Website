@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/utils/seo";
+import { PageHero } from "@/components/ui/PageHero";
+import { FadeInScroll } from "@/components/ui/FadeInScroll";
 
 export const metadata: Metadata = buildMetadata({
   title: "About TAMDRILL",
@@ -24,40 +26,26 @@ const OFFICES = [
 
 export default function AboutPage() {
   return (
-    <>
+    <main className="relative">
+      <div className="absolute inset-0 z-0 opacity-[0.03] bg-industrial-grid pointer-events-none" />
+      <div className="absolute inset-0 z-0 radial-shimmer pointer-events-none" />
+
       {/* Page Header */}
-      <section
-        aria-labelledby="about-heading"
-        className="relative py-16 lg:py-24"
-        style={{ backgroundColor: "var(--bg-page)" }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(ellipse at bottom left, rgba(42,130,190,0.09) 0%, transparent 55%)" }}
-        />
-        <div className="container-site relative">
-          <div className="max-w-3xl">
-            <span className="section-label">About TAMDRILL</span>
-            <h1 id="about-heading" className="section-heading">
-              Over 20 Years of Combined Industry Expertise
-            </h1>
-            <p className="section-subheading">
-              TAMDRILL integrates research and development with a robust international sales network to ensure consistent quality, innovation, and customer support worldwide.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        title="Over 20 Years of Combined Industry Expertise"
+        subtitle="TAMDRILL integrates research and development with a robust international sales network to ensure consistent quality, innovation, and customer support worldwide."
+        breadcrumbs={[{ label: "About Us", href: "/about" }]}
+      />
 
       {/* Mission */}
       <section
         aria-labelledby="mission-heading"
-        className="border-t py-16 lg:py-20"
+        className="relative z-10 border-t py-16 lg:py-24"
         style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
       >
         <div className="container-site">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div>
+            <FadeInScroll delay={0.1}>
               <span className="section-label">Core Mission</span>
               <h2 id="mission-heading" className="section-heading text-3xl sm:text-4xl">
                 Optimizing Drilling Efficiency Worldwide
@@ -71,30 +59,30 @@ export default function AboutPage() {
               <div className="mt-8">
                 <Link href="/contact" className="btn-primary">Get in Touch</Link>
               </div>
-            </div>
+            </FadeInScroll>
 
             {/* Office Grid */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {OFFICES.map((o) => (
-                <div
-                  key={o.country}
-                  className="rounded-xl border p-4"
-                  style={{ borderColor: "var(--border-default)", backgroundColor: "var(--bg-elevated)" }}
-                >
-                  <span
-                    className="inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
-                    style={{ backgroundColor: "var(--color-brand-500)" }}
+              {OFFICES.map((o, idx) => (
+                <FadeInScroll key={o.country} delay={0.2 + idx * 0.1}>
+                  <div
+                    className="rounded-xl border p-5 h-full transition-colors hover:border-[#2A82BE]/50"
+                    style={{ borderColor: "var(--border-default)", backgroundColor: "var(--bg-elevated)" }}
                   >
-                    {o.country}
-                  </span>
-                  <p className="mt-2 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>{o.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{o.address}</p>
-                </div>
+                    <span
+                      className="inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[#2A82BE] bg-[#2A82BE]/10"
+                    >
+                      {o.country}
+                    </span>
+                    <p className="mt-3 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>{o.name}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{o.address}</p>
+                  </div>
+                </FadeInScroll>
               ))}
             </div>
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

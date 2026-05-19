@@ -111,7 +111,7 @@ export function Navbar() {
             className="flex shrink-0 items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {/* Image Logo */}
-            <div className="relative h-7 w-7 transition-transform duration-300 group-hover:scale-105 lg:h-8 lg:w-8">
+            <div className="relative h-9 w-9 transition-transform duration-300 group-hover:scale-105 lg:h-10 lg:w-10">
               <Image
                 src="/images/logo.svg"
                 alt={`${settings.companyName} Logo`}
