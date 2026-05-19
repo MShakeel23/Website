@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeInScroll } from "@/components/ui/FadeInScroll";
 import { QuoteForm } from "@/components/ui/QuoteForm";
+import { Hammer, CircleDot, Settings } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
   title: "TAMDRILL | Advanced Drilling Tool Solutions",
@@ -27,21 +28,21 @@ const PRODUCT_CATEGORIES = [
     description:
       "High-performance components designed to transmit impact energy from a hydraulic drifter (hammer) to the rock. Ideal for high speed and efficiency in shallow to medium-depth holes.",
     href: "/products#top-hammer",
-    icon: "🔨",
+    icon: <Hammer className="h-6 w-6" strokeWidth={1.5} />,
   },
   {
     name: "Down The Hole (DTH) Drilling Tools",
     description:
       "Comprehensive ranges of down-the-hole hammers and bits covering drilling sizes from 89 mm to 1600 mm. Built to maximize productivity, reduce downtime, and adapt to diverse geological formations.",
     href: "/products#dth",
-    icon: "🕳️",
+    icon: <CircleDot className="h-6 w-6" strokeWidth={1.5} />,
   },
   {
     name: "Cluster Drill Tools",
     description:
       "Combines multiple sub-hammers within a single body canister to drill large diameter pile foundations efficiently in hard rock formations. Available in forward and reverse circulation configurations.",
     href: "/products#cluster",
-    icon: "⚙️",
+    icon: <Settings className="h-6 w-6" strokeWidth={1.5} />,
   },
 ];
 
@@ -173,7 +174,7 @@ export default function HomePage() {
                 aria-label={`Browse ${cat.name}`}
               >
                 <div
-                  className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg text-2xl"
+                  className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg text-2xl text-[var(--color-brand-500)]"
                   style={{ backgroundColor: "var(--bg-elevated)" }}
                   aria-hidden="true"
                 >
