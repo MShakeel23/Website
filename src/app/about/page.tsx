@@ -35,6 +35,7 @@ export default function AboutPage() {
         title="Over 20 Years of Combined Industry Expertise"
         subtitle="TAMDRILL integrates research and development with a robust international sales network to ensure consistent quality, innovation, and customer support worldwide."
         breadcrumbs={[{ label: "About Us", href: "/about" }]}
+        imagePath="/images/hero-factory.jpg"
       />
 
       {/* Mission */}
@@ -80,6 +81,46 @@ export default function AboutPage() {
                 </FadeInScroll>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering Innovation & Quality Assurance Matrix */}
+      <section className="relative z-10 py-16 lg:py-24 border-t" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-elevated)" }}>
+        <div className="container-site">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+            <FadeInScroll delay={0.2}>
+              <div className="space-y-6">
+                <h3 className="text-2xl sm:text-3xl font-heading font-bold" style={{ color: "var(--text-primary)" }}>
+                  Two Decades of Engineering Innovation
+                </h3>
+                <div className="prose prose-slate prose-invert max-w-none">
+                  <p className="leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Over the last twenty years, TAMDRILL has evolved from a regional distributor into a global heavy-industry powerhouse. Our engineering innovation is driven by aggressive R&D cycles focused on reducing per-foot drilling costs in the most hostile geological environments on earth. We have continuously refined the internal geometries of our DTH hammers to maximize aerodynamic efficiency, ensuring that high-pressure air inputs are converted entirely into percussive kinetic energy rather than lost to internal turbulence or blow-by friction.
+                  </p>
+                  <p className="leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Our international sales hubs strategically located across Dubai (UAE), Jeddah (KSA), Hong Kong, and Izmir (Türkiye) act as localized technical command centers. This decentralized, global footprint allows our field engineers to respond to critical site breakdowns, deploy massive cluster assemblies, and provide highly technical geological tool-matching consultations with sub-24-hour response cycles, ensuring global mega-projects never face costly downtime.
+                  </p>
+                </div>
+              </div>
+            </FadeInScroll>
+
+            <FadeInScroll delay={0.3}>
+              <div className="space-y-6 bg-zinc-950/40 p-8 rounded-2xl border border-[var(--border-subtle)] relative overflow-hidden h-full">
+                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2A82BE]" />
+                <h3 className="text-2xl sm:text-3xl font-heading font-bold" style={{ color: "var(--text-primary)" }}>
+                  Global Quality Assurance Matrix
+                </h3>
+                <div className="prose prose-slate prose-invert max-w-none">
+                  <p className="leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Quality at TAMDRILL is not a post-production check; it is a mathematically rigorous matrix engineered into every phase of manufacturing. Our validation protocols begin with strict metallurgical audits of raw alloy steel imports, ensuring zero microscopic slag inclusions that could later propagate into catastrophic fatigue failures deep underground.
+                  </p>
+                  <p className="leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Every tool undergoes automated, multi-stage heat treatment cycles within computer-controlled vacuum furnaces. This process locks in precise rock-impact hardness metrics on the tool's outer wear surfaces while maintaining a highly ductile, shock-absorbing inner core. Finally, we apply aggressive surface compression techniques (such as shot-peening) to induce residual compressive stresses. This dramatically elevates the maximum fatigue resistance of threaded couplings and striking bars, guaranteeing our equipment outlasts standard industry components under massive hydraulic loads.
+                  </p>
+                </div>
+              </div>
+            </FadeInScroll>
           </div>
         </div>
       </section>

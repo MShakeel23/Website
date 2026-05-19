@@ -3,6 +3,7 @@
 import React from "react";
 import { ChevronRight, Settings, Cog } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { FadeInScroll } from "@/components/ui/FadeInScroll";
 
 interface Breadcrumb {
@@ -14,31 +15,30 @@ interface PageHeroProps {
   title: string;
   subtitle?: string;
   breadcrumbs?: Breadcrumb[];
-  bgPattern?: boolean; // Toggles subtle geometric grid lines or abstract texture
+  imagePath: string; // Mandatory image path for background
+  children?: React.ReactNode;
 }
 
 export function PageHero({
   title,
   subtitle,
   breadcrumbs = [],
-  bgPattern = true,
+  imagePath,
+  children,
 }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden bg-slate-900 px-6 py-24 text-white sm:py-32 lg:px-8">
-      {/* Background Pattern / Gradient */}
-      <div className="absolute inset-0 z-0 opacity-20">
-        {bgPattern ? (
-          <div
-            className="h-full w-full"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-800 to-slate-900" />
-        )}
+      {/* Absolute image container with fallback gradient and mask */}
+      <div className="absolute inset-0 z-0 bg-industrial-grid">
+        <Image
+          src={imagePath}
+          alt=""
+          fill
+          priority
+          quality={90}
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-zinc-950/80 to-zinc-950" />
       </div>
 
       {/* Decorative accent blob */}
@@ -81,9 +81,17 @@ export function PageHero({
         
         {subtitle && (
           <FadeInScroll delay={0.3}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
               {subtitle}
             </p>
+          </FadeInScroll>
+        )}
+        
+        {children && (
+          <FadeInScroll delay={0.4}>
+            <div className="mt-8">
+              {children}
+            </div>
           </FadeInScroll>
         )}
       </div>

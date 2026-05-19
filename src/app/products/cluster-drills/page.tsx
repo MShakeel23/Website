@@ -25,6 +25,7 @@ export default function ClusterDrillsPage() {
           { label: "Products", href: "/products" },
           { label: "Cluster Drills", href: "/products/cluster-drills" },
         ]}
+        imagePath="/images/hero-cluster.jpg"
       />
 
       {/* Main Content Zone */}

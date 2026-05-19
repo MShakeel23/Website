@@ -25,6 +25,7 @@ export default function TopHammerPage() {
           { label: "Products", href: "/products" },
           { label: "Top Hammer", href: "/products/top-hammer" },
         ]}
+        imagePath="/images/hero-top-hammer.jpg"
       />
 
       {/* Main Content Zone */}

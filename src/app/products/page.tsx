@@ -63,11 +63,12 @@ export default function ProductsPage() {
       <div className="absolute inset-0 z-0 opacity-[0.03] bg-industrial-grid pointer-events-none" />
       <div className="absolute inset-0 z-0 radial-shimmer pointer-events-none" />
 
-      {/* Page Header */}
+      {/* Products Catalog Header */}
       <PageHero
-        title="Advanced Drilling Tool Solutions"
-        subtitle="Precision-engineered tools for every stage of your drilling program. Select a category to browse specifications and inquiry options."
-        breadcrumbs={[{ label: "Products Catalog", href: "/products" }]}
+        title="Industrial Drilling Tool Catalog"
+        subtitle="Precision engineered systems to maximize penetration rates across all geological formations."
+        breadcrumbs={[{ label: "Products", href: "/products" }]}
+        imagePath="/images/hero-drilling-rig.jpg"
       />
 
       {/* Categories */}

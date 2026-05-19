@@ -19,6 +19,7 @@ export function ContactPageClient() {
         title="Speak to Our Global Sales Network"
         subtitle="Reach out to any of our four international offices for product inquiries, technical specifications, pricing, and order lead times."
         breadcrumbs={[{ label: "Contact", href: "/contact" }]}
+        imagePath="/images/hero-logistics.jpg"
       />
 
       {/* Offices + Inquiry */}

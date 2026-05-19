@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/utils/seo";
+import { PageHero } from "@/components/ui/PageHero";
+import { FadeInScroll } from "@/components/ui/FadeInScroll";
 import { QuoteForm } from "@/components/ui/QuoteForm";
 
 export const metadata: Metadata = buildMetadata({
@@ -58,50 +60,20 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section
-        aria-labelledby="hero-heading"
-        className="relative overflow-hidden py-20 lg:py-32"
-        style={{ backgroundColor: "var(--bg-page)" }}
+      <PageHero
+        title="Advanced Drilling Tool Solutions"
+        subtitle="Global provider of advanced drilling tool solutions, delivering high-performance products engineered for demanding ground conditions."
+        imagePath="/images/hero-drilling-rig.jpg"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 70% 10%, rgba(42,130,190,0.10) 0%, transparent 60%)",
-          }}
-        />
-        <div className="container-site relative">
-          <div className="mx-auto max-w-4xl text-center">
-            <span className="section-label">TAMDRILL</span>
-            <h1
-              id="hero-heading"
-              className="mt-4 font-heading text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Advanced{" "}
-              <span className="text-gradient-brand">Drilling Tool</span>{" "}
-              Solutions
-            </h1>
-            <p
-              className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed"
-              style={{ color: "var(--text-muted)" }}
-            >
-              Global provider of advanced drilling tool solutions, delivering
-              high-performance products engineered for demanding ground
-              conditions.
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link href="/products" className="btn-primary px-8 py-3 text-base">
-                Browse Product Catalog
-              </Link>
-              <Link href="/contact" className="btn-secondary px-8 py-3 text-base">
-                Request a Quote
-              </Link>
-            </div>
-          </div>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <Link href="/products" className="btn-primary px-8 py-3 text-base text-center w-full sm:w-auto">
+            Browse Product Catalog
+          </Link>
+          <Link href="/contact" className="btn-secondary px-8 py-3 text-base text-center w-full sm:w-auto">
+            Request a Quote
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
       {/* Identity */}
       <section
@@ -261,24 +233,37 @@ export default function HomePage() {
               Operational Application Targets
             </h2>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {APPLICATIONS.map((app) => (
-              <div
-                key={app}
-                className="flex items-center justify-center rounded-lg border py-5 text-center"
-                style={{
-                  borderColor: "var(--border-default)",
-                  backgroundColor: "var(--bg-elevated)",
-                }}
-              >
-                <span
-                  className="text-sm font-medium"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {app}
-                </span>
+          
+          <div className="mt-16 grid gap-12 lg:grid-cols-3">
+            <FadeInScroll delay={0.1}>
+              <div className="bg-zinc-950/40 p-8 rounded-2xl border border-[var(--border-subtle)] relative overflow-hidden h-full">
+                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2A82BE]" />
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">Foundation & Geotechnical Piling</h3>
+                <p className="text-[var(--text-secondary)] leading-relaxed text-sm">
+                  Our large-diameter DTH and Cluster Drill systems are engineered to handle extreme load-bearing calculations required for urban mega-structures. When drilling massive foundation sockets into solid bedrock, structural integrity is paramount. TAMDRILL tools utilize reverse circulation and even-load distributed multi-hammer technology to rapidly clear cuttings, strictly stabilizing the borehole walls and preventing localized collapse in highly fractured geotechnical zones.
+                </p>
               </div>
-            ))}
+            </FadeInScroll>
+
+            <FadeInScroll delay={0.2}>
+              <div className="bg-zinc-950/40 p-8 rounded-2xl border border-[var(--border-subtle)] relative overflow-hidden h-full">
+                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2A82BE]" />
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">Quarrying & Open-Pit Bench Mining</h3>
+                <p className="text-[var(--text-secondary)] leading-relaxed text-sm">
+                  High-volume surface extraction demands rigorous step-cut parameters and optimized blast fragmentation patterns. TAMDRILL Top Hammer extension rods and heavily reinforced button bits are designed to deliver exceptional percussive wave transmission. This ensures rapid penetration velocities, flawlessly straight blast holes, and ultimately, a significant reduction in the total cost-per-foot metrics for large-scale mining operators.
+                </p>
+              </div>
+            </FadeInScroll>
+
+            <FadeInScroll delay={0.3}>
+              <div className="bg-zinc-950/40 p-8 rounded-2xl border border-[var(--border-subtle)] relative overflow-hidden h-full">
+                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2A82BE]" />
+                <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">Water Well & Geothermal Energy</h3>
+                <p className="text-[var(--text-secondary)] leading-relaxed text-sm">
+                  Deep aquifer penetration introduces immense environmental variables, particularly severe hydrostatic back-pressure and high-temperature geological friction. Our advanced DTH hammers feature optimized internal air porting, allowing them to overcome massive fluid column resistance without stalling. Engineered for 350+ PSI high-pressure compressors, they ensure continuous, rapid cutting in the world's deepest geothermal exploration sectors.
+                </p>
+              </div>
+            </FadeInScroll>
           </div>
         </div>
       </section>

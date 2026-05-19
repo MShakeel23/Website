@@ -25,6 +25,7 @@ export default function DTHSystemsPage() {
           { label: "Products", href: "/products" },
           { label: "DTH Systems", href: "/products/dth-systems" },
         ]}
+        imagePath="/images/hero-dth.jpg"
       />
 
       {/* Main Content Zone */}
