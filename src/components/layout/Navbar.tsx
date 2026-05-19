@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCompanySettings } from "@/context/CompanySettingsContext";
+import { useTheme } from "@/context/ThemeContext";
 import type { NavItem } from "@/types/navigation";
 
 const NAV_ITEMS: NavItem[] = [
@@ -21,6 +21,35 @@ const NAV_ITEMS: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      className="flex h-9 w-9 items-center justify-center rounded-lg border transition-colors duration-200"
+      style={{
+        borderColor: "var(--border-default)",
+        backgroundColor: "var(--btn-ghost-bg)",
+        color: "var(--text-secondary)",
+      }}
+    >
+      {theme === "dark" ? (
+        /* Sun icon */
+        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7Z" />
+        </svg>
+      ) : (
+        /* Moon icon */
+        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75 9.75 9.75 0 0 1 8.25 6c0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 12c0 5.385 4.365 9.75 9.75 9.75 4.556 0 8.391-3.12 9.502-7.373-.166.005-.332.008-.5.008Z" />
+        </svg>
+      )}
+    </button>
+  );
+}
 
 export function Navbar() {
   const { settings } = useCompanySettings();
@@ -49,15 +78,11 @@ export function Navbar() {
   return (
     <header
       role="banner"
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        isScrolled
-          ? "border-b border-steel-800 bg-steel-950/95 shadow-lg backdrop-blur-md"
-          : "bg-steel-950"
-      }`}
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 surface-nav${isScrolled ? " scrolled" : ""}`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to main content
       </a>
@@ -68,19 +93,12 @@ export function Navbar() {
           <Link
             href="/"
             aria-label={`${settings.companyName} — Return to homepage`}
-            className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className="flex shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            <div className="relative h-9 w-9 lg:h-10 lg:w-10">
-              <Image
-                src={settings.logoUrl}
-                alt={settings.logoAlt}
-                fill
-                sizes="40px"
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="font-heading text-xl font-bold tracking-tight text-white lg:text-2xl">
+            <span
+              className="font-heading text-xl font-black tracking-tight lg:text-2xl"
+              style={{ color: "var(--color-brand-500)" }}
+            >
               {settings.companyName}
             </span>
           </Link>
@@ -101,28 +119,23 @@ export function Navbar() {
                     <button
                       aria-haspopup="true"
                       aria-expanded={openDropdown === item.href}
-                      className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                        isActive(item.href)
-                          ? "text-brand-400"
-                          : "text-steel-300 hover:text-white"
-                      }`}
+                      className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200"
+                      style={{
+                        color: isActive(item.href)
+                          ? "var(--color-brand-500)"
+                          : "var(--text-secondary)",
+                      }}
                     >
                       {item.label}
                       <svg
-                        className={`h-4 w-4 transition-transform duration-200 ${
-                          openDropdown === item.href ? "rotate-180" : ""
-                        }`}
+                        className={`h-4 w-4 transition-transform duration-200 ${openDropdown === item.href ? "rotate-180" : ""}`}
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
                         strokeWidth={2}
                         aria-hidden="true"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="m19 9-7 7-7-7"
-                        />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m19 9-7 7-7-7" />
                       </svg>
                     </button>
 
@@ -130,18 +143,15 @@ export function Navbar() {
                       <div
                         role="menu"
                         aria-label={`${item.label} submenu`}
-                        className="absolute left-0 top-full z-50 mt-1 min-w-56 rounded-xl border border-steel-700 bg-steel-900 py-2 shadow-2xl"
+                        className="dropdown-menu"
                       >
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
                             role="menuitem"
-                            className={`block px-4 py-2.5 text-sm transition-colors duration-150 ${
-                              isActive(child.href)
-                                ? "bg-steel-800 text-brand-400"
-                                : "text-steel-300 hover:bg-steel-800 hover:text-white"
-                            }`}
+                            className="block px-4 py-2.5 text-sm transition-colors duration-150"
+                            style={{ color: "var(--text-secondary)" }}
                           >
                             {child.label}
                           </Link>
@@ -152,11 +162,12 @@ export function Navbar() {
                 ) : (
                   <Link
                     href={item.href}
-                    className={`rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                      isActive(item.href)
-                        ? "text-brand-400"
-                        : "text-steel-300 hover:text-white"
-                    }`}
+                    className="rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200"
+                    style={{
+                      color: isActive(item.href)
+                        ? "var(--color-brand-500)"
+                        : "var(--text-secondary)",
+                    }}
                     aria-current={isActive(item.href) ? "page" : undefined}
                   >
                     {item.label}
@@ -166,45 +177,37 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Actions */}
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+
             <Link
               href="/contact"
               className="btn-primary hidden text-xs sm:inline-flex lg:text-sm"
-              aria-label="Request a quote from Tamdrill"
+              aria-label="Request a quote from TAMDRILL"
             >
               Request a Quote
             </Link>
 
+            {/* Mobile burger */}
             <button
               type="button"
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
-              className="relative flex h-10 w-10 items-center justify-center rounded-md border border-steel-700 text-steel-300 transition-colors hover:border-steel-500 hover:text-white lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border transition-colors lg:hidden"
+              style={{
+                borderColor: "var(--border-default)",
+                backgroundColor: "var(--btn-ghost-bg)",
+                color: "var(--text-secondary)",
+              }}
             >
-              <span className="sr-only">{isMenuOpen ? "Close" : "Open"} menu</span>
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-                aria-hidden="true"
-              >
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 {isMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18 18 6M6 6l12 12"
-                  />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
                 ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                  />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                 )}
               </svg>
             </button>
@@ -218,7 +221,8 @@ export function Navbar() {
           id="mobile-menu"
           role="navigation"
           aria-label="Mobile navigation"
-          className="border-t border-steel-800 bg-steel-950 lg:hidden"
+          className="border-t lg:hidden"
+          style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
         >
           <div className="container-site py-4">
             <ul className="flex flex-col gap-1" role="list">
@@ -226,11 +230,12 @@ export function Navbar() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
-                      isActive(item.href)
-                        ? "bg-steel-800 text-brand-400"
-                        : "text-steel-300 hover:bg-steel-800 hover:text-white"
-                    }`}
+                    className="block rounded-md px-3 py-2.5 text-sm font-medium transition-colors"
+                    style={{
+                      color: isActive(item.href)
+                        ? "var(--color-brand-500)"
+                        : "var(--text-secondary)",
+                    }}
                     aria-current={isActive(item.href) ? "page" : undefined}
                   >
                     {item.label}
@@ -241,11 +246,8 @@ export function Navbar() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className={`block rounded-md px-3 py-2 text-sm transition-colors ${
-                              isActive(child.href)
-                                ? "text-brand-400"
-                                : "text-steel-400 hover:text-white"
-                            }`}
+                            className="block rounded-md px-3 py-2 text-sm transition-colors"
+                            style={{ color: "var(--text-muted)" }}
                           >
                             {child.label}
                           </Link>
@@ -255,11 +257,8 @@ export function Navbar() {
                   )}
                 </li>
               ))}
-              <li className="mt-3 border-t border-steel-800 pt-3">
-                <Link
-                  href="/contact"
-                  className="btn-primary w-full justify-center"
-                >
+              <li className="mt-3 border-t pt-3" style={{ borderColor: "var(--border-subtle)" }}>
+                <Link href="/contact" className="btn-primary w-full justify-center">
                   Request a Quote
                 </Link>
               </li>

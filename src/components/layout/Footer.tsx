@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useCompanySettings } from "@/context/CompanySettingsContext";
 import type { FooterLinkGroup } from "@/types/navigation";
 
@@ -25,7 +24,7 @@ const FOOTER_LINKS: FooterLinkGroup[] = [
   },
 ];
 
-function FooterOfficeCard({
+function OfficeCard({
   country,
   name,
   address,
@@ -39,22 +38,29 @@ function FooterOfficeCard({
   phoneWhatsapp: string;
 }) {
   return (
-    <div className="rounded-lg border border-steel-700 bg-steel-900/50 p-4">
-      <div className="mb-2 flex items-center gap-2">
-        <span className="inline-block rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide bg-brand-600 text-white">
-          {country}
-        </span>
-      </div>
-      <h3 className="font-heading text-sm font-bold text-white">
+    <div
+      className="rounded-lg border p-4"
+      style={{ borderColor: "var(--border-default)", backgroundColor: "var(--bg-elevated)" }}
+    >
+      <span
+        className="inline-block rounded px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-white"
+        style={{ backgroundColor: "var(--color-brand-500)" }}
+      >
+        {country}
+      </span>
+      <h3 className="mt-2 font-heading text-sm font-bold" style={{ color: "var(--text-primary)" }}>
         {name}
       </h3>
       <address className="mt-2 space-y-1 not-italic">
-        <p className="text-xs leading-relaxed text-steel-400">{address}</p>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
+          {address}
+        </p>
         <p>
           <a
-            href={`tel:${phoneWhatsapp}`}
-            className="text-xs text-steel-300 transition-colors hover:text-brand-400"
-            aria-label={`Call our ${country} office at ${phoneWhatsapp}`}
+            href={`tel:${phoneWhatsapp.replace(/\s+/g, "")}`}
+            className="text-xs transition-colors"
+            style={{ color: "var(--text-secondary)" }}
+            aria-label={`Call ${country} office at ${phoneWhatsapp}`}
           >
             {phoneWhatsapp}
           </a>
@@ -62,8 +68,8 @@ function FooterOfficeCard({
         <p>
           <a
             href={`mailto:${email}`}
-            className="text-xs text-steel-300 transition-colors hover:text-brand-400"
-            aria-label={`Email our ${country} office at ${email}`}
+            className="text-xs transition-colors"
+            style={{ color: "var(--text-secondary)" }}
           >
             {email}
           </a>
@@ -80,27 +86,28 @@ export function Footer() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": settings.companyName,
-    "url": settings.websiteUrl,
-    "logo": `${settings.websiteUrl}${settings.logoUrl}`,
-    "description": settings.coreIdentity,
-    "slogan": settings.tagline
+    name: settings.companyName,
+    url: settings.websiteUrl,
+    logo: `${settings.websiteUrl}${settings.logoUrl}`,
+    description: settings.coreIdentity,
+    slogan: settings.tagline,
   };
 
-  const localBusinessesSchema = settings.offices.map(office => ({
+  const localBusinessesSchema = settings.offices.map((office) => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": office.name,
-    "address": office.address,
-    "email": office.email,
-    "telephone": office.phoneWhatsapp
+    name: office.name,
+    address: office.address,
+    email: office.email,
+    telephone: office.phoneWhatsapp,
   }));
 
   return (
     <footer
       role="contentinfo"
       aria-label="Site footer"
-      className="mt-auto border-t border-steel-800 bg-steel-950"
+      className="mt-auto border-t"
+      style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
     >
       <script
         type="application/ld+json"
@@ -114,38 +121,25 @@ export function Footer() {
         />
       ))}
 
-      <div className="container-site py-12 lg:py-16">
+      <div className="container-site py-12 lg:py-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link
-              href="/"
-              aria-label={`${settings.companyName} — Homepage`}
-              className="inline-flex items-center gap-3"
-            >
-              <div className="relative h-10 w-10">
-                <Image
-                  src={settings.logoUrl}
-                  alt={settings.logoAlt}
-                  fill
-                  sizes="40px"
-                  className="object-contain"
-                />
-              </div>
-              <span className="font-heading text-xl font-bold text-white">
+            <Link href="/" aria-label={`${settings.companyName} — Homepage`} className="inline-flex items-center gap-2">
+              <span className="font-heading text-xl font-black tracking-tight" style={{ color: "var(--color-brand-500)" }}>
                 {settings.companyName}
               </span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-steel-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
               {settings.tagline}
             </p>
           </div>
 
-          {/* Nav Link Groups */}
+          {/* Nav Links */}
           <div className="grid grid-cols-2 gap-8 lg:col-span-4">
             {FOOTER_LINKS.map((group) => (
               <div key={group.title}>
-                <h2 className="text-xs font-semibold uppercase tracking-widest text-steel-400">
+                <h2 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
                   {group.title}
                 </h2>
                 <ul className="mt-4 space-y-2.5" role="list">
@@ -153,7 +147,8 @@ export function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-steel-400 transition-colors hover:text-brand-400"
+                        className="text-sm transition-colors"
+                        style={{ color: "var(--text-secondary)" }}
                       >
                         {link.label}
                       </Link>
@@ -164,14 +159,14 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Office Locations */}
+          {/* Offices */}
           <div className="lg:col-span-4">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-steel-400">
+            <h2 className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
               Our Offices
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
               {settings.offices.map((office) => (
-                <FooterOfficeCard
+                <OfficeCard
                   key={office.country}
                   country={office.country}
                   name={office.name}
@@ -185,10 +180,10 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-steel-800">
-        <div className="container-site flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
-          <p className="text-center text-xs text-steel-500 sm:text-left">
+      {/* Bottom bar */}
+      <div className="border-t" style={{ borderColor: "var(--border-subtle)" }}>
+        <div className="container-site flex items-center justify-between py-5">
+          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
             &copy; {currentYear} {settings.companyName}. All rights reserved.
           </p>
         </div>

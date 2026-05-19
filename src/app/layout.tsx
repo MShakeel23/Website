@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Barlow } from "next/font/google";
 import "./globals.css";
 import { CompanySettingsProvider } from "@/context/CompanySettingsContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -23,58 +24,40 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tamdrill.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tamdrill | Industrial Heavy Drilling Tools & Equipment Supplier",
-    template: "%s | Tamdrill",
+    default: "TAMDRILL | Advanced Drilling Tool Solutions",
+    template: "%s | TAMDRILL",
   },
   description:
-    "Tamdrill is a premium B2B supplier of industrial heavy drilling tools for oil & gas, mining, and construction. Serving UAE, Saudi Arabia, GCC, and Asia-Pacific. Browse our full product catalog.",
+    "Global provider of advanced drilling tool solutions, delivering high-performance products engineered for demanding ground conditions. UAE · Saudi Arabia · Hong Kong · Türkiye.",
   keywords: [
-    "industrial drilling tools",
-    "heavy drilling equipment",
-    "drill bits supplier",
-    "drill pipes UAE",
-    "oil gas drilling tools",
-    "mining drilling equipment",
-    "downhole tools supplier",
-    "stabilizers reamers",
-    "API drilling tools",
-    "B2B drilling supplier Dubai",
-    "drilling equipment Saudi Arabia",
-    "Tamdrill",
+    "drilling tool solutions",
+    "top hammer drilling",
+    "DTH hammer",
+    "cluster drill tools",
+    "drilling equipment UAE",
+    "drilling tools Saudi Arabia",
+    "TAMDRILL",
   ].join(", "),
-  authors: [{ name: "Tamdrill", url: SITE_URL }],
-  creator: "Tamdrill",
-  publisher: "Tamdrill Industrial Heavy Drilling Tools LLC",
-  category: "Industrial Equipment",
-  classification: "Business",
-  alternates: {
-    canonical: SITE_URL,
-  },
+  authors: [{ name: "TAMDRILL", url: SITE_URL }],
+  creator: "TAMDRILL",
+  publisher: "TAMDRILL",
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Tamdrill",
-    title: "Tamdrill | Industrial Heavy Drilling Tools & Equipment Supplier",
+    siteName: "TAMDRILL",
+    title: "TAMDRILL | Advanced Drilling Tool Solutions",
     description:
-      "Premium B2B supplier of industrial drilling tools. Serving UAE, KSA, GCC, and APAC with API-certified drill bits, pipes, stabilizers, and downhole tools.",
+      "Global provider of advanced drilling tool solutions for mining, tunneling, quarrying, and foundation drilling.",
     images: [
       {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "Tamdrill — Industrial Heavy Drilling Tools",
+        alt: "TAMDRILL — Advanced Drilling Tool Solutions",
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@tamdrill",
-    creator: "@tamdrill",
-    title: "Tamdrill | Industrial Heavy Drilling Tools & Equipment Supplier",
-    description:
-      "Premium B2B drilling tools supplier. API-certified products for oil & gas, mining, and construction across UAE, KSA & APAC.",
-    images: ["/images/og-default.jpg"],
   },
   robots: {
     index: true,
@@ -88,30 +71,21 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg" }],
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
   },
   manifest: "/site.webmanifest",
-  verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION ?? "",
-  },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0f172a" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
-  ],
+  themeColor: "#2a82be",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
+
+/* Inline script injected before paint to read localStorage and set
+   [data-theme] on <html>, preventing flash-of-wrong-theme (FOWT). */
+const FOWT_SCRIPT = `(function(){try{var t=localStorage.getItem('tamdrill-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia('(prefers-color-scheme:light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -119,15 +93,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${barlow.variable}`}>
+    <html lang="en" data-theme="dark" className={`${inter.variable} ${barlow.variable}`}>
+      {/* FOWT prevention — must run synchronously before first paint */}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FOWT_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col antialiased">
-        <CompanySettingsProvider>
-          <Navbar />
-          <main id="main-content" className="flex-1" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-        </CompanySettingsProvider>
+        <ThemeProvider>
+          <CompanySettingsProvider>
+            <Navbar />
+            <main id="main-content" className="flex-1" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </CompanySettingsProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
