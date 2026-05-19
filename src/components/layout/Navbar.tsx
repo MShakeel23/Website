@@ -13,11 +13,6 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Products",
     href: "/products",
-    children: [
-      { label: "Top Hammer Drilling Tools", href: "/products#top-hammer" },
-      { label: "Down The Hole (DTH) Tools", href: "/products#dth" },
-      { label: "Cluster Drill Tools", href: "/products#cluster" },
-    ],
   },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
