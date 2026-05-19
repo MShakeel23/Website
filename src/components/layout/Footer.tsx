@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useCompanySettings } from "@/context/CompanySettingsContext";
 import type { FooterLinkGroup } from "@/types/navigation";
 
@@ -145,8 +146,16 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" aria-label={`${settings.companyName} — Homepage`} className="inline-flex items-center gap-2">
-              <span className="font-heading text-xl font-black tracking-tight" style={{ color: "var(--color-brand-500)" }}>
+            <Link href="/" aria-label={`${settings.companyName} — Homepage`} className="inline-flex items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-offset-2">
+              <div className="relative h-7 w-7 transition-transform duration-300 group-hover:scale-105 lg:h-8 lg:w-8">
+                <Image
+                  src="/images/logo.svg"
+                  alt={`${settings.companyName} Logo`}
+                  fill
+                  className="object-contain grayscale contrast-200 brightness-200 opacity-80"
+                />
+              </div>
+              <span className="font-heading text-xl font-black tracking-tight" style={{ color: "var(--text-primary)" }}>
                 {settings.companyName}
               </span>
             </Link>
