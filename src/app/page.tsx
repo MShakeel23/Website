@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import { PageHero } from "@/components/ui/PageHero";
 import { FadeInScroll } from "@/components/ui/FadeInScroll";
 import { QuoteForm } from "@/components/ui/QuoteForm";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { Hammer, CircleDot, Settings } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
@@ -133,7 +134,7 @@ export default function HomePage() {
                     className="text-2xl font-black"
                     style={{ color: "var(--color-brand-500)" }}
                   >
-                    {value}
+                    <AnimatedCounter value={value} />
                   </div>
                   <div
                     className="mt-1 text-xs font-medium"
