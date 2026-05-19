@@ -4,11 +4,15 @@ import { PageHero } from "@/components/ui/PageHero";
 import { FadeInScroll } from "@/components/ui/FadeInScroll";
 import { Cog, Settings, Layers } from "lucide-react";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Top Hammer Drilling Tools | TAMDRILL",
-  description: "High-performance systems designed to transmit impact energy from a hydraulic drifter directly to the rock. Includes Shank Adapters, Drill Rods, Couplings, and Drill Bits.",
-  canonicalPath: "/products/top-hammer",
-});
+export const metadata: Metadata = {
+  title: 'Advanced Top Hammer Drilling Tools | TAMDRILL Heavy Industry',
+  description: 'Precision engineered shank adapters, MF drill rods, coupling sleeves, and custom button bits for demanding drifting, tunneling, and bench drilling applications.',
+  openGraph: {
+    title: 'TAMDRILL Industrial Top Hammer Systems',
+    description: 'High-performance rock drilling equipment engineered to reduce per-foot operational costs.',
+    type: 'website',
+  }
+};
 
 export default function TopHammerPage() {
   return (
@@ -173,6 +177,24 @@ export default function TopHammerPage() {
                 </div>
               </div>
             </div>
+          </FadeInScroll>
+
+          <FadeInScroll delay={0.4}>
+            <section className="mt-16 space-y-6 bg-zinc-950/40 p-10 rounded-2xl border border-[var(--border-subtle)] relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2A82BE]" />
+              <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-6">Engineering Principles & Geological Suitability Analysis</h3>
+              <div className="prose prose-slate prose-invert max-w-none space-y-4">
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  In top hammer drilling, energy is transmitted from the rock drill via the drill string to the bit in the form of stress waves. This percussive wave energy transfer requires exceptional metallurgical integrity. Energy loss primarily occurs at the thread couplings; thus, precision-machined threads and optimal tight-fitting joints are critical to minimize wave reflection and heat generation. Premium alloy steel ensures these joints can withstand the immense stress without premature fatigue failure.
+                </p>
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  Deep-hole operations face significant challenges with drill string deviation. As the hole deepens, the cumulative flexure across multiple rod joints can cause the bit trajectory to drift. Rigidity in the drill string—achieved through larger diameter rods, stiffer guide tubes, and advanced MF (Male/Female) rod configurations—drastically reduces this deviation, ensuring straighter holes for optimal blast patterns and structural integrity.
+                </p>
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  Flushing velocity protocols are equally crucial, especially in soft or fractured rock formations. The compressed air or water must achieve sufficient uphole annular velocity to clear cuttings instantly. Inadequate flushing leads to recrushing of debris, which rapidly wears down the carbide buttons on the bit and wastes percussive energy. High-velocity flushing ensures a clean rock face for every strike, maintaining maximum penetration rates.
+                </p>
+              </div>
+            </section>
           </FadeInScroll>
         </div>
       </section>

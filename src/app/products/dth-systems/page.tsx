@@ -4,11 +4,15 @@ import { PageHero } from "@/components/ui/PageHero";
 import { FadeInScroll } from "@/components/ui/FadeInScroll";
 import { Cog, Settings, Layers } from "lucide-react";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Down The Hole (DTH) Drilling Tools | TAMDRILL",
-  description: "Deep-hole percussive boring systems covering sizes from 89 mm up to 1600 mm. Maximizes energy transfer and keeps holes perfectly straight.",
-  canonicalPath: "/products/dth-systems",
-});
+export const metadata: Metadata = {
+  title: 'Down The Hole (DTH) Drilling Systems | TAMDRILL Heavy Industry',
+  description: 'Advanced DTH hammers, bits, and drill pipes designed for maximum percussive energy transfer in deep-hole geothermal, piling, and mining operations.',
+  openGraph: {
+    title: 'TAMDRILL Industrial DTH Systems',
+    description: 'Direct-impact drilling solutions for perfectly straight boreholes and rapid penetration in hard rock formations.',
+    type: 'website',
+  }
+};
 
 export default function DTHSystemsPage() {
   return (
@@ -105,6 +109,24 @@ export default function DTHSystemsPage() {
                 </div>
               </div>
             </div>
+          </FadeInScroll>
+
+          <FadeInScroll delay={0.4}>
+            <section className="mt-16 space-y-6 bg-zinc-950/40 p-10 rounded-2xl border border-[var(--border-subtle)] relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-[#2A82BE]" />
+              <h3 className="text-2xl font-bold text-[var(--text-primary)] mb-6">Engineering Principles & Geological Suitability Analysis</h3>
+              <div className="prose prose-slate prose-invert max-w-none space-y-4">
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  In Down The Hole (DTH) drilling, annular velocity requirements are paramount for heavy material lifting. As the piston strikes directly behind the bit, large volumes of crushed rock are generated rapidly. The compressor must supply sufficient cubic feet per minute (CFM) to maintain an annular velocity of 3,000 to 7,000 feet per minute (fpm), ensuring cuttings are lifted effectively out of the hole. Failure to maintain this velocity causes chips to regrind, drastically reducing penetration rates and risking a stuck tool string.
+                </p>
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  Back-pressure significantly impacts piston strike frequency and overall hammer performance. When drilling in wet holes or encountering high water tables, the hydrostatic head creates resistance against the exhaust air. If the operational air pressure does not overcome this back-pressure, the piston's cycle rate drops, leading to stalling. Advanced DTH hammers are engineered with optimized internal porting to maintain high-frequency percussion even under significant fluid column resistance.
+                </p>
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  High-pressure air inputs are vital in geothermal environments and deep water-well drilling. As boreholes extend beyond standard depths, the pressure drop across the drill string increases. Using high-pressure compressors (350+ PSI) compensates for friction losses and fluid column weight. This ensures the hammer receives maximum operating pressure at the bit face, providing the necessary kinetic energy for shattering hard, abrasive rock formations while simultaneously clearing heavy debris from the cutting face.
+                </p>
+              </div>
+            </section>
           </FadeInScroll>
         </div>
       </section>
