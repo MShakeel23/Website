@@ -41,6 +41,7 @@ export function QuoteForm() {
           Full Name <span aria-hidden="true" style={{ color: "var(--color-brand-500)" }}>*</span>
         </label>
         <input id="q-name" name="name" type="text" required placeholder="Ahmed Al-Rashid"
+          autoComplete="name"
           className={fieldClass} style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
       </div>
 
@@ -50,6 +51,7 @@ export function QuoteForm() {
           Company Name <span aria-hidden="true" style={{ color: "var(--color-brand-500)" }}>*</span>
         </label>
         <input id="q-company" name="company" type="text" required placeholder="XYZ Drilling Co."
+          autoComplete="organization"
           className={fieldClass} style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
       </div>
 
@@ -59,6 +61,7 @@ export function QuoteForm() {
           Email Address <span aria-hidden="true" style={{ color: "var(--color-brand-500)" }}>*</span>
         </label>
         <input id="q-email" name="email" type="email" required placeholder="you@company.com"
+          autoComplete="email"
           className={fieldClass} style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
       </div>
 
@@ -68,6 +71,7 @@ export function QuoteForm() {
           Phone / WhatsApp
         </label>
         <input id="q-phone" name="phone" type="tel" placeholder="+971 52 498 3467"
+          autoComplete="tel"
           className={fieldClass} style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
       </div>
 
@@ -77,6 +81,7 @@ export function QuoteForm() {
           Product / Category of Interest <span aria-hidden="true" style={{ color: "var(--color-brand-500)" }}>*</span>
         </label>
         <select id="q-product" name="product" required
+          autoComplete="off"
           className={`${fieldClass} appearance-none`} style={inputStyle} onFocus={focusIn} onBlur={focusOut}
         >
           <option value="">— Select a product category —</option>
@@ -92,6 +97,7 @@ export function QuoteForm() {
           Project Description & Requirements <span aria-hidden="true" style={{ color: "var(--color-brand-500)" }}>*</span>
         </label>
         <textarea id="q-message" name="message" rows={4} required
+          autoComplete="off"
           placeholder="Describe your drilling application, required hole diameter, depth, rock formation, quantity needed, and specific technical requirements..."
           className={`${fieldClass} resize-y`} style={inputStyle} onFocus={focusIn} onBlur={focusOut}
         />
