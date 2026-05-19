@@ -111,6 +111,7 @@ export function Navbar() {
                 src="/images/logo.svg"
                 alt={`${settings.companyName} Logo`}
                 fill
+                sizes="40px"
                 className="object-contain"
                 priority
               />

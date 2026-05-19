@@ -147,6 +147,7 @@ export function Footer() {
                   src="/images/logo.svg"
                   alt={`${settings.companyName} Logo`}
                   fill
+                  sizes="48px"
                   className="object-contain grayscale contrast-200 brightness-200 opacity-90"
                 />
               </div>
